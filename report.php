@@ -459,11 +459,11 @@ if ($action === 'delete') {
             $('#actionid').change(function() {
                 $('#mod-lesson-report-form').submit();
             });
-            $('#checkall').click(function() {
+            $('#checkall').click(function(e) {
                 $('#mod-lesson-report-form').find('input:checkbox').prop('checked', true);
                 e.preventDefault();
             });
-            $('#checknone').click(function() {
+            $('#checknone').click(function(e) {
                 $('#mod-lesson-report-form').find('input:checkbox').prop('checked', false);
                 e.preventDefault();
             });
