@@ -23,13 +23,17 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+namespace mod_lesson\event;
+
+use lesson;
+
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
 
 require_once($CFG->dirroot.'/mod/lesson/locallib.php');
 
-class mod_lesson_events_testcase extends advanced_testcase {
+class events_test extends \advanced_testcase {
 
     /** @var stdClass the course used for testing */
     private $course;
@@ -146,7 +150,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
 
         // Trigger an event: page updated.
         $eventparams = array(
-            'context' => context_module::instance($this->lesson->properties()->cmid),
+            'context' => \context_module::instance($this->lesson->properties()->cmid),
             'objectid' => 25,
             'other' => array(
                 'pagetype' => 'True/false'
@@ -180,7 +184,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
         $event = \mod_lesson\event\essay_attempt_viewed::create(array(
             'objectid' => $this->lesson->id,
             'relateduserid' => 3,
-            'context' => context_module::instance($this->lesson->properties()->cmid),
+            'context' => \context_module::instance($this->lesson->properties()->cmid),
             'courseid' => $this->course->id
         ));
 
@@ -192,7 +196,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
 
         // Check that the event data is valid.
         $this->assertInstanceOf('\mod_lesson\event\essay_attempt_viewed', $event);
-        $this->assertEquals(context_module::instance($this->lesson->properties()->cmid), $event->get_context());
+        $this->assertEquals(\context_module::instance($this->lesson->properties()->cmid), $event->get_context());
         $expected = array($this->course->id, 'lesson', 'view grade', 'essay.php?id=' . $this->lesson->properties()->cmid .
             '&mode=grade&attemptid='.$this->lesson->id, get_string('manualgrading', 'lesson'), $this->lesson->properties()->cmid);
         $this->assertEventLegacyLogData($expected, $event);
@@ -211,7 +215,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
 
         // Check that the event data is valid.
         $this->assertInstanceOf('\mod_lesson\event\lesson_started', $event);
-        $this->assertEquals(context_module::instance($this->lesson->properties()->cmid), $event->get_context());
+        $this->assertEquals(\context_module::instance($this->lesson->properties()->cmid), $event->get_context());
         $expected = array($this->course->id, 'lesson', 'start', 'view.php?id=' . $this->lesson->properties()->cmid,
             $this->lesson->properties()->id, $this->lesson->properties()->cmid);
         $this->assertEventLegacyLogData($expected, $event);
@@ -233,7 +237,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
 
         // Check that the event data is valid.
         $this->assertInstanceOf('\mod_lesson\event\lesson_restarted', $event);
-        $this->assertEquals(context_module::instance($this->lesson->properties()->cmid), $event->get_context());
+        $this->assertEquals(\context_module::instance($this->lesson->properties()->cmid), $event->get_context());
         $expected = array($this->course->id, 'lesson', 'start', 'view.php?id=' . $this->lesson->properties()->cmid,
             $this->lesson->properties()->id, $this->lesson->properties()->cmid);
         $this->assertEventContextNotUsed($event);
@@ -256,7 +260,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
 
         // Check that the event data is valid.
         $this->assertInstanceOf('\mod_lesson\event\lesson_resumed', $event);
-        $this->assertEquals(context_module::instance($this->lesson->properties()->cmid), $event->get_context());
+        $this->assertEquals(\context_module::instance($this->lesson->properties()->cmid), $event->get_context());
         $expected = array($this->course->id, 'lesson', 'start', 'view.php?id=' . $this->lesson->properties()->cmid,
             $this->lesson->properties()->id, $this->lesson->properties()->cmid);
         $this->assertEventContextNotUsed($event);
@@ -270,7 +274,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
         global $DB, $USER;
 
         // Add a lesson timer so that stop_timer() does not complain.
-        $lessontimer = new stdClass();
+        $lessontimer = new \stdClass();
         $lessontimer->lessonid = $this->lesson->properties()->id;
         $lessontimer->userid = $USER->id;
         $lessontimer->startime = time();
@@ -285,7 +289,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
 
         // Check that the event data is valid.
         $this->assertInstanceOf('\mod_lesson\event\lesson_ended', $event);
-        $this->assertEquals(context_module::instance($this->lesson->properties()->cmid), $event->get_context());
+        $this->assertEquals(\context_module::instance($this->lesson->properties()->cmid), $event->get_context());
         $expected = array($this->course->id, 'lesson', 'end', 'view.php?id=' . $this->lesson->properties()->cmid,
             $this->lesson->properties()->id, $this->lesson->properties()->cmid);
         $this->assertEventLegacyLogData($expected, $event);
@@ -305,7 +309,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
         $event = \mod_lesson\event\essay_assessed::create(array(
             'objectid' => $gradeid,
             'relateduserid' => 3,
-            'context' => context_module::instance($this->lesson->properties()->cmid),
+            'context' => \context_module::instance($this->lesson->properties()->cmid),
             'courseid' => $this->course->id,
             'other' => array(
                 'lessonid' => $this->lesson->id,
@@ -321,7 +325,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
 
         // Check that the event data is valid.
         $this->assertInstanceOf('\mod_lesson\event\essay_assessed', $event);
-        $this->assertEquals(context_module::instance($this->lesson->properties()->cmid), $event->get_context());
+        $this->assertEquals(\context_module::instance($this->lesson->properties()->cmid), $event->get_context());
         $expected = array($this->course->id, 'lesson', 'update grade', 'essay.php?id=' . $this->lesson->properties()->cmid,
                 $this->lesson->name, $this->lesson->properties()->cmid);
         $this->assertEventLegacyLogData($expected, $event);
@@ -407,7 +411,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
 
         // Trigger an event: truefalse question answered.
         $eventparams = array(
-            'context' => context_module::instance($this->lesson->properties()->cmid),
+            'context' => \context_module::instance($this->lesson->properties()->cmid),
             'objectid' => 25,
             'other' => array(
                 'pagetype' => 'True/false'
@@ -441,7 +445,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
         $params = array(
             'objectid' => 1,
             'relateduserid' => 2,
-            'context' => context_module::instance($this->lesson->properties()->cmid),
+            'context' => \context_module::instance($this->lesson->properties()->cmid),
             'other' => array(
                 'lessonid' => $this->lesson->id
             )
@@ -456,7 +460,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
 
         // Check that the event data is valid.
         $this->assertInstanceOf('\mod_lesson\event\user_override_created', $event);
-        $this->assertEquals(context_module::instance($this->lesson->properties()->cmid), $event->get_context());
+        $this->assertEquals(\context_module::instance($this->lesson->properties()->cmid), $event->get_context());
         $this->assertEventContextNotUsed($event);
     }
 
@@ -470,7 +474,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
 
         $params = array(
             'objectid' => 1,
-            'context' => context_module::instance($this->lesson->properties()->cmid),
+            'context' => \context_module::instance($this->lesson->properties()->cmid),
             'other' => array(
                 'lessonid' => $this->lesson->id,
                 'groupid' => 2
@@ -486,7 +490,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
 
         // Check that the event data is valid.
         $this->assertInstanceOf('\mod_lesson\event\group_override_created', $event);
-        $this->assertEquals(context_module::instance($this->lesson->properties()->cmid), $event->get_context());
+        $this->assertEquals(\context_module::instance($this->lesson->properties()->cmid), $event->get_context());
         $this->assertEventContextNotUsed($event);
     }
 
@@ -501,7 +505,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
         $params = array(
             'objectid' => 1,
             'relateduserid' => 2,
-            'context' => context_module::instance($this->lesson->properties()->cmid),
+            'context' => \context_module::instance($this->lesson->properties()->cmid),
             'other' => array(
                 'lessonid' => $this->lesson->id
             )
@@ -516,7 +520,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
 
         // Check that the event data is valid.
         $this->assertInstanceOf('\mod_lesson\event\user_override_updated', $event);
-        $this->assertEquals(context_module::instance($this->lesson->properties()->cmid), $event->get_context());
+        $this->assertEquals(\context_module::instance($this->lesson->properties()->cmid), $event->get_context());
         $this->assertEventContextNotUsed($event);
     }
 
@@ -530,7 +534,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
 
         $params = array(
             'objectid' => 1,
-            'context' => context_module::instance($this->lesson->properties()->cmid),
+            'context' => \context_module::instance($this->lesson->properties()->cmid),
             'other' => array(
                 'lessonid' => $this->lesson->id,
                 'groupid' => 2
@@ -546,7 +550,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
 
         // Check that the event data is valid.
         $this->assertInstanceOf('\mod_lesson\event\group_override_updated', $event);
-        $this->assertEquals(context_module::instance($this->lesson->properties()->cmid), $event->get_context());
+        $this->assertEquals(\context_module::instance($this->lesson->properties()->cmid), $event->get_context());
         $this->assertEventContextNotUsed($event);
     }
 
@@ -557,7 +561,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
         global $DB;
 
         // Create an override.
-        $override = new stdClass();
+        $override = new \stdClass();
         $override->lesson = $this->lesson->id;
         $override->userid = 2;
         $override->id = $DB->insert_record('lesson_overrides', $override);
@@ -570,7 +574,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
 
         // Check that the event data is valid.
         $this->assertInstanceOf('\mod_lesson\event\user_override_deleted', $event);
-        $this->assertEquals(context_module::instance($this->lesson->properties()->cmid), $event->get_context());
+        $this->assertEquals(\context_module::instance($this->lesson->properties()->cmid), $event->get_context());
         $this->assertEventContextNotUsed($event);
     }
 
@@ -581,7 +585,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
         global $DB;
 
         // Create an override.
-        $override = new stdClass();
+        $override = new \stdClass();
         $override->lesson = $this->lesson->id;
         $override->groupid = 2;
         $override->id = $DB->insert_record('lesson_overrides', $override);
@@ -594,7 +598,7 @@ class mod_lesson_events_testcase extends advanced_testcase {
 
         // Check that the event data is valid.
         $this->assertInstanceOf('\mod_lesson\event\group_override_deleted', $event);
-        $this->assertEquals(context_module::instance($this->lesson->properties()->cmid), $event->get_context());
+        $this->assertEquals(\context_module::instance($this->lesson->properties()->cmid), $event->get_context());
         $this->assertEventContextNotUsed($event);
     }
 }
