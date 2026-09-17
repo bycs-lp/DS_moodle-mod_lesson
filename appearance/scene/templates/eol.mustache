@@ -19,7 +19,8 @@
 
     Scene lesson appearance template for the end-of-lesson results page.
 
-    Renders the congratulations/results page with the scene design.
+    Renders the congratulations/results page with the scene design,
+    following the same structure as the main page template.
 
     Example context (json):
     {
@@ -59,10 +60,6 @@
     {{/hasbackground}}
 
     <div class="scene-overlay">
-        <div class="scene-progress">
-            {{{progress_bar}}}
-        </div>
-
         <div class="scene-top">
             {{#hascharacter}}
             <div class="scene-character">
@@ -71,15 +68,10 @@
             {{/hascharacter}}
 
             <div class="scene-balloon">
-                {{#hascongratulations}}
-                <div class="scene-balloon-title">
-                    <h3>{{congratulations}}</h3>
-                </div>
-                {{/hascongratulations}}
                 <div class="scene-balloon-content no-overflow">
-                    {{#messages}}
-                    <p class="text-center">{{{text}}}</p>
-                    {{/messages}}
+                    {{#hascongratulations}}
+                    <h3>{{congratulations}}</h3>
+                    {{/hascongratulations}}
                 </div>
             </div>
 
@@ -88,6 +80,14 @@
                 <img src="{{flag_url}}" alt="" role="presentation" />
             </div>
             {{/hasflag}}
+        </div>
+
+        <div class="scene-qtype eol-container">
+            <div class="qtype-container">
+                {{#messages}}
+                <p class="text-center">{{{text}}}</p>
+                {{/messages}}
+            </div>
         </div>
 
         {{#hasgood}}
