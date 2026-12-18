@@ -1,0 +1,40 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_lesson/edit_page_preview
+
+    Collapsible preview of the edited page as students see it, shown right of the page edit form.
+    It shows the saved state of the page.
+
+    Example context (json):
+    {"previewurl": "https://example.com/mod/lesson/preview.php?id=1&pageid=2"}
+}}
+<aside class="mod_lesson-pagepreview" aria-label="{{#str}}pagepreview, mod_lesson{{/str}}">
+    <div class="mod_lesson-pagepreview-head">
+        <button class="btn btn-link p-0 fw-bold text-decoration-none" type="button" data-bs-toggle="collapse"
+            data-bs-target="#mod_lesson-pagepreview-body" aria-expanded="true" aria-controls="mod_lesson-pagepreview-body">
+            <span class="mod_lesson-pagepreview-chevron" aria-hidden="true">›</span> {{#str}}pagepreview, mod_lesson{{/str}}
+        </button>
+        <a class="small" href="{{previewurl}}" target="_blank">{{#str}}openinnewtab, mod_lesson{{/str}}</a>
+    </div>
+    <div class="collapse show" id="mod_lesson-pagepreview-body">
+        <div class="mod_lesson-thumbnail-frame">
+            <iframe src="{{previewurl}}" tabindex="-1" aria-hidden="true" title="{{#str}}pagepreview, mod_lesson{{/str}}"></iframe>
+        </div>
+        <p class="small text-muted mt-2 mb-0">{{#str}}pagepreview_desc, mod_lesson{{/str}}</p>
+    </div>
+</aside>

@@ -448,13 +448,36 @@ label:has(.lesson-appearance-radio:checked) .lesson-appearance-tile {
     gap: 2rem;
 }
 
-.path-mod-lesson .mod_lesson-editlayout > .mod_lesson-thumbnails {
-    flex: 0 0 15rem;
-    max-height: calc(100vh - 6rem);
-    overflow-y: auto;
-    padding: .25rem;
+.path-mod-lesson .mod_lesson-pagepreview {
+    flex: 0 0 26rem;
     position: sticky;
     top: 5rem;
+}
+
+.path-mod-lesson .mod_lesson-pagepreview-head {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: .5rem;
+}
+
+.path-mod-lesson .mod_lesson-pagepreview-chevron {
+    display: inline-block;
+    transition: transform .15s;
+}
+
+.path-mod-lesson .mod_lesson-pagepreview-head [aria-expanded="true"] .mod_lesson-pagepreview-chevron {
+    transform: rotate(90deg);
+}
+
+.path-mod-lesson .mod_lesson-pagepreview .mod_lesson-thumbnail-frame {
+    aspect-ratio: 3 / 4;
+}
+
+.path-mod-lesson .mod_lesson-pagepreview .mod_lesson-thumbnail-frame iframe {
+    height: 1067px;
+    width: 800px;
+    transform: scale(calc(100cqw / 800px));
 }
 
 .path-mod-lesson .mod_lesson-editlayout-form {
@@ -563,16 +586,9 @@ label:has(.lesson-appearance-radio:checked) .lesson-appearance-tile {
         flex-direction: column;
     }
 
-    .path-mod-lesson .mod_lesson-editlayout > .mod_lesson-thumbnails {
+    .path-mod-lesson .mod_lesson-pagepreview {
         flex-basis: auto;
-        max-height: none;
         position: static;
         width: 100%;
-    }
-
-    .path-mod-lesson .mod_lesson-editlayout > .mod_lesson-thumbnails .mod_lesson-thumbnails-list {
-        grid-auto-columns: 12rem;
-        grid-auto-flow: column;
-        overflow-x: auto;
     }
 }

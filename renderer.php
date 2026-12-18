@@ -695,6 +695,18 @@ class mod_lesson_renderer extends plugin_renderer_base {
     }
 
     /**
+     * Returns the collapsible preview of the edited page shown next to the page edit form.
+     *
+     * @param int $cmid Course module id.
+     * @param int $pageid Id of the edited page.
+     * @return string HTML of the preview.
+     */
+    public function edit_page_preview(int $cmid, int $pageid): string {
+        $url = new moodle_url('/mod/lesson/preview.php', ['id' => $cmid, 'pageid' => $pageid]);
+        return $this->render_from_template('mod_lesson/edit_page_preview', ['previewurl' => $url->out(false)]);
+    }
+
+    /**
      * Renders the picture previews of all lesson pages.
      *
      * @param \mod_lesson\output\page_thumbnails $thumbnails The previews.

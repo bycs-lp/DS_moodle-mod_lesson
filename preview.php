@@ -40,6 +40,7 @@ $page = $lesson->load_page($pageid);
 $PAGE->set_url('/mod/lesson/preview.php', ['id' => $cm->id, 'pageid' => $pageid]);
 $PAGE->set_pagelayout('embedded');
 $PAGE->add_body_class('mod_lesson-thumbnailpage');
+$PAGE->activityheader->disable();
 $PAGE->set_title(format_string($page->title, true, ['context' => $context]));
 
 $lessonoutput = $PAGE->get_renderer('mod_lesson');
