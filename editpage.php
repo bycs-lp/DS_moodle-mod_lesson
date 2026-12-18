@@ -192,6 +192,10 @@ if ($data = $mform->get_data()) {
 }
 
 $lessonoutput = $PAGE->get_renderer('mod_lesson');
+$appearanceinstance = \mod_lesson\local\controller::get_appearance_instance($lesson);
+if ($appearanceinstance) {
+    $appearanceinstance->init_page_editor($lesson, (int) $qtype);
+}
 echo $lessonoutput->header($lesson, $cm, '', false, null, get_string('edit', 'lesson'));
 $mform->display();
 echo $lessonoutput->footer();

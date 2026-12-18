@@ -211,6 +211,28 @@ class appearance extends \lessonappearance_base\appearance {
         return $PAGE->get_renderer('mod_lesson')->render_from_template('lessonappearance_world/eol', $templatedata);
     }
 
+    #[\Override]
+    public function init_page_editor(\lesson $lesson, int $qtype): void {
+        global $PAGE;
+        $theme = $this->get_theme($lesson);
+        $structuretypes = [20, 21, 30, 31];
+        if (!$qtype || in_array($qtype, $structuretypes)) {
+            $pose = 'intro';
+        } else if (in_array($qtype, self::WRITE_TYPES)) {
+            $pose = 'write';
+        } else {
+            $pose = 'question';
+        }
+        $PAGE->requires->js_call_amd('lessonappearance_world/editor', 'init', [[
+            'elementid' => 'id_contents_editor',
+            'themekey' => $theme['key'],
+            'colors' => array_intersect_key($theme, array_flip(['accent', 'accent2', 'ink', 'top', 'mid', 'bottom'])),
+            'topurl' => $theme['topurl'],
+            'bottomurl' => $theme['bottomurl'],
+            'avatarurl' => $theme['poses'][$pose],
+        ]]);
+    }
+
     /**
      * Returns the preview HTML for the design tile in the lesson settings and the design list.
      *

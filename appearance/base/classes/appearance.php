@@ -110,6 +110,15 @@ class appearance {
     }
 
     /**
+     * Prepares the page content editor on the page edit form, e.g. to show the design inside the editor.
+     *
+     * @param \lesson $lesson The lesson instance.
+     * @param int $qtype The page type id of the edited page (0 if not known yet).
+     */
+    public function init_page_editor(\lesson $lesson, int $qtype): void {
+    }
+
+    /**
      * Render the end-of-lesson (EOL) results page using this appearance's template.
      *
      * @param \lesson $lesson The lesson instance.
