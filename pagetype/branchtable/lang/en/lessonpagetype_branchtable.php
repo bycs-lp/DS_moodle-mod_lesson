@@ -22,7 +22,13 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['addbutton'] = 'Button';
 $string['branchtable'] = 'Content';
+$string['buttonnumber'] = 'Button {$a}';
+$string['buttons'] = 'Buttons at the bottom of the page';
+$string['buttons_desc'] = 'Each button leads to a target. With several buttons the learners choose their own path.';
+$string['buttontarget'] = 'Target';
+$string['buttontext'] = 'Text on the button';
 $string['pluginname'] = 'Content';
 $string['addabranchtable'] = 'Add a content page';
 $string['addbranchtable'] = 'Add a content page';

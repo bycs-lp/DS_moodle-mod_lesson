@@ -386,16 +386,28 @@ class lesson_add_page_form_branchtable extends lesson_add_page_form_base {
         $mform->addElement('checkbox', 'display', null, get_string("displayinleftmenu", "lesson"));
         $mform->setDefault('display', true);
 
+        // Buttons at the bottom of the page: one row per button with its text and jump target.
+        $component = 'lessonpagetype_branchtable';
+        $mform->addElement('header', 'buttonsheader', get_string('buttons', $component));
+        $mform->setExpanded('buttonsheader');
+        $mform->addElement('static', 'buttonsinfo', '', get_string('buttons_desc', $component));
         for ($i = 0; $i < $lesson->maxanswers; $i++) {
-            $mform->addElement('header', 'headeranswer'.$i, get_string('branch', 'lesson').' '.($i+1));
-            $this->add_answer($i, get_string("description", "lesson"), $i == 0);
-
-            $mform->addElement('select', 'jumpto['.$i.']', get_string("jump", "lesson"), $jumptooptions);
-            if ($i === 0) {
-                $mform->setDefault('jumpto['.$i.']', 0);
-            } else {
-                $mform->setDefault('jumpto['.$i.']', LESSON_NEXTPAGE);
-            }
+            $group = [
+                $mform->createElement('text', 'answer_editor[' . $i . ']', get_string('buttontext', $component),
+                    ['size' => 30, 'maxlength' => 200, 'placeholder' => get_string('buttontext', $component)]),
+                $mform->createElement('static', 'buttonarrow' . $i, '', '→'),
+                $mform->createElement('select', 'jumpto[' . $i . ']', get_string('buttontarget', $component), $jumptooptions),
+            ];
+            $mform->addGroup($group, 'lessonbutton_' . $i, get_string('buttonnumber', $component, $i + 1), ' ', false);
+            $mform->setType('answer_editor[' . $i . ']', PARAM_TEXT);
+            $mform->setDefault('jumpto[' . $i . ']', LESSON_NEXTPAGE);
         }
+        $mform->setDefault('answer_editor[0]', get_string('continue'));
+        $mform->addGroupRule('lessonbutton_0', [
+            'answer_editor[0]' => [[get_string('required'), 'required', null, 'client']],
+        ]);
+        $mform->addElement('button', 'addbutton', '＋ ' . get_string('addbutton', $component),
+            ['data-action' => 'mod_lesson/addbutton']);
+        $PAGE->requires->js_call_amd('mod_lesson/branch_buttons', 'init');
     }
 }

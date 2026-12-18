@@ -695,6 +695,16 @@ class mod_lesson_renderer extends plugin_renderer_base {
     }
 
     /**
+     * Renders the picture previews of all lesson pages.
+     *
+     * @param \mod_lesson\output\page_thumbnails $thumbnails The previews.
+     * @return string HTML of the previews.
+     */
+    public function render_page_thumbnails(\mod_lesson\output\page_thumbnails $thumbnails): string {
+        return $this->render_from_template('mod_lesson/page_thumbnails', $thumbnails->export_for_template($this));
+    }
+
+    /**
      * Render the report action menu
      *
      * @param \mod\lesson\output\report_action_menu $reportmenu The reportmenu.

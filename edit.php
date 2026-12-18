@@ -39,7 +39,7 @@ require_capability('mod/lesson:manage', $context);
 
 $mode    = optional_param('mode', get_user_preferences('lesson_view', 'collapsed'), PARAM_ALPHA);
 // Ensure a valid mode is set.
-if (!in_array($mode, array('single', 'full', 'collapsed', 'visual'))) {
+if (!in_array($mode, array('single', 'full', 'collapsed', 'visual', 'preview'))) {
     $mode = 'collapsed';
 }
 
@@ -47,7 +47,7 @@ $url = new moodle_url('/mod/lesson/edit.php', ['id' => $cm->id, 'mode' => $mode]
 $PAGE->set_url($url);
 $PAGE->force_settings_menu();
 $PAGE->set_secondary_active_tab('modulepage');
-if (!in_array($mode, ['collapsed', 'visual'])) {
+if (!in_array($mode, ['collapsed', 'visual', 'preview'])) {
     $PAGE->add_body_class('limitedwidth');
 }
 $PAGE->activityheader->set_description('');
@@ -76,6 +76,9 @@ if (!$lesson->has_pages()) {
             break;
         case 'visual':
             echo $lessonoutput->display_edit_visual($lesson);
+            break;
+        case 'preview':
+            echo $lessonoutput->render(new \mod_lesson\output\page_thumbnails($lesson, $cm->id, 0, true));
             break;
         case 'single':
             $pageid =  required_param('pageid', PARAM_INT);

@@ -1,0 +1,48 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_lesson/page_thumbnails
+
+    Picture previews of all lesson pages. Each preview is the page rendered by preview.php in a scaled,
+    non-interactive iframe; clicking it opens the page edit form.
+
+    Example context (json):
+    {
+        "large": false, "haspages": true,
+        "pages": [{"id": 7, "index": 1, "title": "The hedgehog", "typename": "Content page", "current": true,
+            "editurl": "https://example.com/editpage.php", "previewurl": "https://example.com/preview.php"}]
+    }
+}}
+{{#haspages}}
+<nav class="mod_lesson-thumbnails {{#large}}is-large{{/large}}" aria-label="{{#str}}pagepreviews, mod_lesson{{/str}}">
+    <ol class="list-unstyled mod_lesson-thumbnails-list">
+        {{#pages}}
+            <li class="mod_lesson-thumbnail {{#current}}is-current{{/current}}">
+                <a href="{{editurl}}" {{#current}}aria-current="page"{{/current}}>
+                    <span class="mod_lesson-thumbnail-frame">
+                        <iframe src="{{previewurl}}" loading="lazy" tabindex="-1" aria-hidden="true" title="{{title}}"></iframe>
+                    </span>
+                    <span class="mod_lesson-thumbnail-caption">
+                        <span class="mod_lesson-pagenumber">{{index}}</span>
+                        <span class="mod_lesson-thumbnail-title">{{title}}{{#large}}<small class="d-block text-muted">{{typename}}</small>{{/large}}</span>
+                    </span>
+                </a>
+            </li>
+        {{/pages}}
+    </ol>
+</nav>
+{{/haspages}}

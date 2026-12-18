@@ -68,7 +68,13 @@ class edit_action_area implements templatable, renderable {
 
         $currentmode = $this->currenturl->get_param('mode');
         $views = [];
-        foreach (['collapsed' => ['viewlist', '☰'], 'visual' => ['viewvisual', '🗺'], 'full' => ['full', '✎']] as $mode => $view) {
+        $modes = [
+            'collapsed' => ['viewlist', '☰'],
+            'preview' => ['viewpreview', '▦'],
+            'visual' => ['viewvisual', '🗺'],
+            'full' => ['full', '✎'],
+        ];
+        foreach ($modes as $mode => $view) {
             $views[] = [
                 'link' => (new moodle_url('/mod/lesson/edit.php', ['id' => $this->cmid, 'mode' => $mode]))->out(false),
                 'text' => get_string($view[0], 'mod_lesson'),

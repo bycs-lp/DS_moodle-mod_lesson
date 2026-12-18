@@ -53,7 +53,6 @@ require_capability('mod/lesson:edit', $context);
 $PAGE->set_url('/mod/lesson/editpage.php', array('pageid'=>$pageid, 'id'=>$id, 'qtype'=>$qtype));
 $PAGE->set_pagelayout('admin');
 $PAGE->set_secondary_active_tab('modulepage');
-$PAGE->add_body_class('limitedwidth');
 $PAGE->set_show_navigation_footer(false);
 
 if ($edit) {
@@ -197,5 +196,15 @@ if ($appearanceinstance) {
     $appearanceinstance->init_page_editor($lesson, (int) $qtype);
 }
 echo $lessonoutput->header($lesson, $cm, '', false, null, get_string('edit', 'lesson'));
-$mform->display();
+if ($lesson->has_pages()) {
+    // Picture previews of all pages next to the form.
+    echo html_writer::start_div('mod_lesson-editlayout');
+    echo $lessonoutput->render(new \mod_lesson\output\page_thumbnails($lesson, $cm->id, $edit ? (int) $pageid : 0));
+    echo html_writer::start_div('mod_lesson-editlayout-form');
+    $mform->display();
+    echo html_writer::end_div();
+    echo html_writer::end_div();
+} else {
+    $mform->display();
+}
 echo $lessonoutput->footer();

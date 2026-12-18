@@ -440,3 +440,139 @@ label:has(.lesson-appearance-radio:checked) .lesson-appearance-tile {
         display: none;
     }
 }
+
+/* Page previews (thumbnails) on the page edit form and in the preview view. */
+.path-mod-lesson .mod_lesson-editlayout {
+    align-items: flex-start;
+    display: flex;
+    gap: 2rem;
+}
+
+.path-mod-lesson .mod_lesson-editlayout > .mod_lesson-thumbnails {
+    flex: 0 0 15rem;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+    padding: .25rem;
+    position: sticky;
+    top: 5rem;
+}
+
+.path-mod-lesson .mod_lesson-editlayout-form {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.path-mod-lesson .mod_lesson-thumbnails-list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+}
+
+.path-mod-lesson .mod_lesson-thumbnails.is-large .mod_lesson-thumbnails-list {
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    padding-bottom: 5rem;
+}
+
+.path-mod-lesson .mod_lesson-thumbnail a {
+    color: inherit;
+    display: block;
+    text-decoration: none;
+}
+
+.path-mod-lesson .mod_lesson-thumbnail-frame {
+    aspect-ratio: 3 / 2;
+    background: #f1f3f5;
+    border: 2px solid #dee2e6;
+    border-radius: .75rem;
+    container-type: inline-size;
+    display: block;
+    overflow: hidden;
+    position: relative;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.path-mod-lesson .mod_lesson-thumbnail-frame iframe {
+    border: 0;
+    height: 800px;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transform: scale(calc(100cqw / 1200px));
+    transform-origin: 0 0;
+    width: 1200px;
+}
+
+.path-mod-lesson .mod_lesson-thumbnail a:hover .mod_lesson-thumbnail-frame,
+.path-mod-lesson .mod_lesson-thumbnail a:focus .mod_lesson-thumbnail-frame {
+    border-color: #0f6cbf;
+}
+
+.path-mod-lesson .mod_lesson-thumbnail.is-current .mod_lesson-thumbnail-frame {
+    border-color: #c2410c;
+    box-shadow: 0 0 0 3px rgba(194, 65, 12, .2);
+}
+
+.path-mod-lesson .mod_lesson-thumbnail-caption {
+    align-items: center;
+    display: flex;
+    gap: .5rem;
+    margin-top: .35rem;
+}
+
+.path-mod-lesson .mod_lesson-thumbnail-title {
+    font-weight: bold;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.path-mod-lesson .mod_lesson-thumbnail.is-current .mod_lesson-thumbnail-title {
+    color: #c2410c;
+}
+
+/* The page rendered inside a preview iframe. */
+.mod_lesson-thumbnailpage #page,
+.mod_lesson-thumbnailpage #page-wrapper,
+.mod_lesson-thumbnailpage .main-inner,
+.mod_lesson-thumbnailpage #region-main {
+    margin: 0 !important;
+    max-width: none !important;
+    padding: 0 !important;
+}
+
+.mod_lesson-thumbnailpage .lessonappearance-world {
+    border-radius: 0;
+    min-height: 800px;
+}
+
+/* Content page buttons: text → target in one row. */
+.path-mod-lesson [id^="fgroup_id_lessonbutton_"] .felement {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.path-mod-lesson [id^="fgroup_id_lessonbutton_"] .felement > * {
+    margin: 0 !important;
+}
+
+@media (max-width: 991.98px) {
+    .path-mod-lesson .mod_lesson-editlayout {
+        flex-direction: column;
+    }
+
+    .path-mod-lesson .mod_lesson-editlayout > .mod_lesson-thumbnails {
+        flex-basis: auto;
+        max-height: none;
+        position: static;
+        width: 100%;
+    }
+
+    .path-mod-lesson .mod_lesson-editlayout > .mod_lesson-thumbnails .mod_lesson-thumbnails-list {
+        grid-auto-columns: 12rem;
+        grid-auto-flow: column;
+        overflow-x: auto;
+    }
+}
