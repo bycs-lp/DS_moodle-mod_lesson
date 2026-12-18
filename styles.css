@@ -441,48 +441,58 @@ label:has(.lesson-appearance-radio:checked) .lesson-appearance-tile {
     }
 }
 
-/* Page previews (thumbnails) on the page edit form and in the preview view. */
-.path-mod-lesson .mod_lesson-editlayout {
-    align-items: flex-start;
+/* Page previews (thumbnails) in the preview view of the page list. */
+/* Full screen page preview with device switch. */
+.mod_lesson-devicepreview {
     display: flex;
-    gap: 2rem;
+    flex-direction: column;
+    height: 100%;
 }
 
-.path-mod-lesson .mod_lesson-pagepreview {
-    flex: 0 0 26rem;
-    position: sticky;
-    top: 5rem;
+.modal-fullscreen .modal-body:has(.mod_lesson-devicepreview) {
+    background: #e9ecef;
+    display: flex;
+    flex-direction: column;
 }
 
-.path-mod-lesson .mod_lesson-pagepreview-head {
+.mod_lesson-devicepreview-bar {
     align-items: center;
     display: flex;
-    justify-content: space-between;
-    margin-bottom: .5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 1rem;
 }
 
-.path-mod-lesson .mod_lesson-pagepreview-chevron {
-    display: inline-block;
-    transition: transform .15s;
-}
-
-.path-mod-lesson .mod_lesson-pagepreview-head [aria-expanded="true"] .mod_lesson-pagepreview-chevron {
-    transform: rotate(90deg);
-}
-
-.path-mod-lesson .mod_lesson-pagepreview .mod_lesson-thumbnail-frame {
-    aspect-ratio: 3 / 4;
-}
-
-.path-mod-lesson .mod_lesson-pagepreview .mod_lesson-thumbnail-frame iframe {
-    height: 1067px;
-    width: 800px;
-    transform: scale(calc(100cqw / 800px));
-}
-
-.path-mod-lesson .mod_lesson-editlayout-form {
+.mod_lesson-devicepreview-stage {
+    align-items: center;
+    display: flex;
     flex: 1 1 auto;
-    min-width: 0;
+    justify-content: center;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.mod_lesson-devicepreview-device {
+    background: #fff;
+    border-radius: .5rem;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .18);
+    overflow: hidden;
+    position: relative;
+}
+
+.mod_lesson-devicepreview[data-device="tablet"] .mod_lesson-devicepreview-device,
+.mod_lesson-devicepreview[data-device="phone"] .mod_lesson-devicepreview-device {
+    border-radius: 1.75rem;
+    outline: .6rem solid #1f2328;
+}
+
+.mod_lesson-devicepreview-device iframe {
+    border: 0;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform-origin: 0 0;
 }
 
 .path-mod-lesson .mod_lesson-thumbnails-list {
@@ -581,14 +591,3 @@ label:has(.lesson-appearance-radio:checked) .lesson-appearance-tile {
     margin: 0 !important;
 }
 
-@media (max-width: 991.98px) {
-    .path-mod-lesson .mod_lesson-editlayout {
-        flex-direction: column;
-    }
-
-    .path-mod-lesson .mod_lesson-pagepreview {
-        flex-basis: auto;
-        position: static;
-        width: 100%;
-    }
-}

@@ -1379,11 +1379,18 @@ abstract class lesson_add_page_form_base extends moodleform {
         if ($this->_customdata['edit'] === true) {
             $mform->addElement('hidden', 'edit', 1);
             $mform->setType('edit', PARAM_BOOL);
-            $this->add_action_buttons(get_string('cancel'), get_string('savepage', 'lesson'));
-        } else if ($this->qtype === 'questiontype') {
+        }
+        if ($this->qtype === 'questiontype') {
             $this->add_action_buttons(get_string('cancel'), get_string('addaquestionpage', 'lesson'));
         } else {
-            $this->add_action_buttons(get_string('cancel'), get_string('savepage', 'lesson'));
+            // Save, save and show the preview, cancel.
+            $buttons = [
+                $mform->createElement('submit', 'submitbutton', get_string('savepage', 'lesson')),
+                $mform->createElement('submit', 'saveandpreview', get_string('saveandpreview', 'lesson')),
+                $mform->createElement('cancel'),
+            ];
+            $mform->addGroup($buttons, 'buttonar', '', [' '], false);
+            $mform->closeHeaderBefore('buttonar');
         }
     }
 

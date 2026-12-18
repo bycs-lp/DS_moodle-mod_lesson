@@ -187,6 +187,10 @@ if ($data = $mform->get_data()) {
     } else {
         $editpage = lesson_page::create($data, $lesson, $context, $PAGE->course->maxbytes);
     }
+    if (!empty($data->saveandpreview)) {
+        redirect(new moodle_url('/mod/lesson/editpage.php',
+            ['id' => $cm->id, 'pageid' => $editpage->id, 'edit' => 1, 'preview' => 1]));
+    }
     redirect($returnto);
 }
 
@@ -197,14 +201,7 @@ if ($appearanceinstance) {
 }
 echo $lessonoutput->header($lesson, $cm, '', false, null, get_string('edit', 'lesson'));
 if ($edit) {
-    // Preview of the edited page as students see it, next to the form.
-    echo html_writer::start_div('mod_lesson-editlayout');
-    echo html_writer::start_div('mod_lesson-editlayout-form');
-    $mform->display();
-    echo html_writer::end_div();
-    echo $lessonoutput->edit_page_preview($cm->id, (int) $pageid);
-    echo html_writer::end_div();
-} else {
-    $mform->display();
+    echo $lessonoutput->edit_page_preview($cm->id, (int) $pageid, optional_param('preview', false, PARAM_BOOL));
 }
+$mform->display();
 echo $lessonoutput->footer();

@@ -695,15 +695,17 @@ class mod_lesson_renderer extends plugin_renderer_base {
     }
 
     /**
-     * Returns the collapsible preview of the edited page shown next to the page edit form.
+     * Returns the preview button of the page edit form; the preview opens in a full screen dialog.
      *
      * @param int $cmid Course module id.
      * @param int $pageid Id of the edited page.
-     * @return string HTML of the preview.
+     * @param bool $autoopen Whether to open the preview immediately (after "Save and preview").
+     * @return string HTML of the button.
      */
-    public function edit_page_preview(int $cmid, int $pageid): string {
+    public function edit_page_preview(int $cmid, int $pageid, bool $autoopen = false): string {
         $url = new moodle_url('/mod/lesson/preview.php', ['id' => $cmid, 'pageid' => $pageid]);
-        return $this->render_from_template('mod_lesson/edit_page_preview', ['previewurl' => $url->out(false)]);
+        $this->page->requires->js_call_amd('mod_lesson/page_preview', 'init', [$url->out(false), $autoopen]);
+        return $this->render_from_template('mod_lesson/edit_page_preview', []);
     }
 
     /**

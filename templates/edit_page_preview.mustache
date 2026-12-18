@@ -17,24 +17,13 @@
 {{!
     @template mod_lesson/edit_page_preview
 
-    Collapsible preview of the edited page as students see it, shown right of the page edit form.
-    It shows the saved state of the page.
+    Button above the page edit form that opens the preview of the page (mod_lesson/page_preview).
 
     Example context (json):
-    {"previewurl": "https://example.com/mod/lesson/preview.php?id=1&pageid=2"}
+    {}
 }}
-<aside class="mod_lesson-pagepreview" aria-label="{{#str}}pagepreview, mod_lesson{{/str}}">
-    <div class="mod_lesson-pagepreview-head">
-        <button class="btn btn-link p-0 fw-bold text-decoration-none" type="button" data-bs-toggle="collapse"
-            data-bs-target="#mod_lesson-pagepreview-body" aria-expanded="true" aria-controls="mod_lesson-pagepreview-body">
-            <span class="mod_lesson-pagepreview-chevron" aria-hidden="true">›</span> {{#str}}pagepreview, mod_lesson{{/str}}
-        </button>
-        <a class="small" href="{{previewurl}}" target="_blank">{{#str}}openinnewtab, mod_lesson{{/str}}</a>
-    </div>
-    <div class="collapse show" id="mod_lesson-pagepreview-body">
-        <div class="mod_lesson-thumbnail-frame">
-            <iframe src="{{previewurl}}" tabindex="-1" aria-hidden="true" title="{{#str}}pagepreview, mod_lesson{{/str}}"></iframe>
-        </div>
-        <p class="small text-muted mt-2 mb-0">{{#str}}pagepreview_desc, mod_lesson{{/str}}</p>
-    </div>
-</aside>
+<div class="d-flex justify-content-end mb-2">
+    <button type="button" class="btn btn-outline-primary" data-action="mod_lesson/openpreview">
+        <span aria-hidden="true">👁</span> {{#str}}pagepreview, mod_lesson{{/str}}
+    </button>
+</div>

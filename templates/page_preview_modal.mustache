@@ -1,0 +1,45 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_lesson/page_preview_modal
+
+    Body of the full screen page preview: device switch and the page in a device frame.
+
+    Example context (json):
+    {"previewurl": "https://example.com/mod/lesson/preview.php?id=1&pageid=2"}
+}}
+<div class="mod_lesson-devicepreview" data-region="mod_lesson/devicepreview" data-device="desktop">
+    <div class="mod_lesson-devicepreview-bar">
+        <div class="btn-group" role="group" aria-label="{{#str}}previewdevice, mod_lesson{{/str}}">
+            <button type="button" class="btn btn-outline-secondary active" data-device="desktop" aria-pressed="true">
+                <span aria-hidden="true">🖥</span> {{#str}}devicedesktop, mod_lesson{{/str}}
+            </button>
+            <button type="button" class="btn btn-outline-secondary" data-device="tablet" aria-pressed="false">
+                <span aria-hidden="true">▭</span> {{#str}}devicetablet, mod_lesson{{/str}}
+            </button>
+            <button type="button" class="btn btn-outline-secondary" data-device="phone" aria-pressed="false">
+                <span aria-hidden="true">📱</span> {{#str}}devicephone, mod_lesson{{/str}}
+            </button>
+        </div>
+        <span class="small text-muted">{{#str}}pagepreview_desc, mod_lesson{{/str}}</span>
+    </div>
+    <div class="mod_lesson-devicepreview-stage" data-region="stage">
+        <div class="mod_lesson-devicepreview-device" data-region="device">
+            <iframe src="{{previewurl}}" title="{{#str}}pagepreview, mod_lesson{{/str}}"></iframe>
+        </div>
+    </div>
+</div>
