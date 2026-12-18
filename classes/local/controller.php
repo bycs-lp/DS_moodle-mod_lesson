@@ -61,7 +61,8 @@ class controller {
             ],
         ];
 
-        $designs = $DB->get_records('lesson_appearance_designs', ['enabled' => 1], 'name ASC', 'id, uniqueid, name, type');
+        $designs = $DB->get_records('lesson_appearance_designs', ['enabled' => 1], 'name ASC',
+            'id, uniqueid, name, type, configdata');
         foreach ($designs as $design) {
             $component = 'lessonappearance_' . $design->type;
             $typename = get_string_manager()->string_exists('pluginname', $component)
@@ -146,6 +147,11 @@ class controller {
      * @return string
      */
     private static function get_generated_preview_html(\stdClass $design): string {
+        $classname = "\\lessonappearance_{$design->type}\\appearance";
+        if (class_exists($classname) && method_exists($classname, 'get_preview_html')) {
+            return $classname::get_preview_html($design);
+        }
+
         if ($design->type === 'scene') {
             return self::get_scene_preview_html($design);
         }

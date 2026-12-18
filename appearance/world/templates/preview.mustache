@@ -1,0 +1,32 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template lessonappearance_world/preview
+
+    Small preview of a learning world for the design tiles.
+
+    Example context (json):
+    {"style": "--world-accent: #2f875f;", "topurl": "", "bottomurl": "", "avatarurl": "https://example.com/intro.svg",
+        "greeting": "Hello!"}
+}}
+<div class="lesson-appearance-generated-preview lessonappearance-world-preview"
+    style="{{style}} {{#topurl}}--world-topimg: url('{{topurl}}');{{/topurl}} {{#bottomurl}}--world-bottomimg: url('{{bottomurl}}');{{/bottomurl}}">
+    <div class="world-preview-progress"></div>
+    <img class="world-preview-avatar" src="{{avatarurl}}" alt="" role="presentation">
+    <div class="world-preview-card">{{greeting}}</div>
+    <div class="world-preview-button"></div>
+</div>

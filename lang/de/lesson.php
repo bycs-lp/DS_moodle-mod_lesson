@@ -27,6 +27,9 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['addpageafter'] = 'Seite danach hinzufügen …';
 $string['allpathsok'] = 'Alle Wege führen zum Ende';
+$string['appearancedesign'] = 'Template';
+$string['appearancedesign_help'] = 'Wählen Sie das Template (Lernwelt mit Hintergrund, Maskottchen und Farben), in dem die Seiten der Lektion angezeigt werden.';
+$string['appearancedesigns'] = 'Templates';
 $string['branching'] = 'Verzweigung';
 $string['brokenjump'] = 'Sprungziel fehlt';
 $string['brokenjumpdesc'] = 'Ein Sprung dieser Seite zeigt auf eine Seite, die es nicht gibt.';
@@ -35,6 +38,7 @@ $string['deadenddesc'] = 'Von dieser Seite aus führt kein Weg zum Ende der Lekt
 $string['jumplegend'] = '↓ nächste Seite · ↷ Sprung vor · ↩ zurück · ↻ Seite wiederholen · ⏹ Ende · ⤨ wird beim Durchlauf gewählt';
 $string['jumpsaved'] = 'Sprung gespeichert';
 $string['jumptarget'] = 'Sprungziel';
+$string['manageappearancedesigns'] = 'Templates verwalten';
 $string['morepageactions'] = 'Weitere Aktionen';
 $string['onlyproblems'] = 'Nur Probleme';
 $string['pagecount'] = '{$a} Seiten';
