@@ -71,6 +71,8 @@ $PAGE->activityheader->set_attrs([
     'hidecompletion' => true,
     'description' => ''
 ]);
+$PAGE->set_show_navigation_footer(false);
+
 navigation_node::override_active_url(new moodle_url('/mod/lesson/overrides.php', ['cmid' => $cmid]));
 
 $renderer = $PAGE->get_renderer('mod_lesson');
@@ -263,6 +265,20 @@ foreach ($overrides as $override) {
         $fields[] = get_string('usepassword', 'lesson');
         $values[] = $override->password !== '' ?
                 get_string('enabled', 'lesson') : get_string('none', 'lesson');
+    }
+
+    // Format reason.
+    if (isset($override->reason) && $override->reason !== '') {
+        $formattedreason = format_text(
+            $override->reason,
+            $override->reasonformat ?? FORMAT_MOODLE,
+            ['context' => $context],
+        );
+
+        if ($formattedreason !== '') {
+            $fields[] = get_string('overridereason', 'lesson');
+            $values[] = $formattedreason;
+        }
     }
 
     // Icons.
