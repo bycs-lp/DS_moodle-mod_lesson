@@ -164,4 +164,11 @@ $functions = array(
         'capabilities'  => 'mod/lesson:view',
         'services'      => array(MOODLE_OFFICIAL_MOBILE_SERVICE),
     ),
+    'mod_lesson_update_answer_jump' => [
+        'classname' => \mod_lesson\external\update_answer_jump::class,
+        'description' => 'Change the jump of an answer and return the learning path state.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'mod/lesson:edit',
+    ],
 );

@@ -1,0 +1,45 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_lesson/edit_stepper
+
+    Sticky footer of the lesson editor with the four steps set up, pages, check and try out.
+
+    Example context (json):
+    {
+        "steps": [
+            {"number": 1, "label": "Set up", "url": "https://moodle.org", "active": false},
+            {"number": 2, "label": "Pages", "url": "https://moodle.org", "active": true}
+        ],
+        "next": {"url": "https://moodle.org"}
+    }
+}}
+<nav class="mod_lesson-stepper" aria-label="{{#str}}stepsnav, mod_lesson{{/str}}">
+    <ol class="mod_lesson-stepper-steps list-unstyled">
+        {{#steps}}
+            <li>
+                <a class="mod_lesson-step {{#active}}is-active{{/active}}" href="{{url}}" {{#active}}aria-current="step"{{/active}}>
+                    <span class="mod_lesson-step-number">{{number}}</span>
+                    <span class="mod_lesson-step-label">{{label}}</span>
+                </a>
+            </li>
+        {{/steps}}
+    </ol>
+    {{#next}}
+        <a class="btn btn-primary mod_lesson-stepper-next" href="{{url}}">{{#str}}stepnext, mod_lesson{{/str}} →</a>
+    {{/next}}
+</nav>

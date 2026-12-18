@@ -154,3 +154,289 @@ label:has(.lesson-appearance-radio:checked) .lesson-appearance-tile {
     color: #5c6470;
     font-size: .82rem;
 }
+
+/* Lesson editor: page list, visual learning path and step navigation. */
+.path-mod-lesson .mod_lesson-editor {
+    --mod-lesson-branch: #d97706;
+    --mod-lesson-problem: #b42318;
+    padding-bottom: 5rem;
+}
+
+.path-mod-lesson .mod_lesson-status-ok {
+    background: #e7f4ea;
+    color: #2f6b3f;
+}
+
+.path-mod-lesson .mod_lesson-status-problems,
+.path-mod-lesson .mod_lesson-badge-problem {
+    background: #fdecea;
+    color: var(--mod-lesson-problem);
+}
+
+.path-mod-lesson .mod_lesson-badge-branching {
+    background: #fff1de;
+    color: #9a4d00;
+}
+
+.path-mod-lesson .mod_lesson-badges .badge {
+    margin-right: .25rem;
+}
+
+.path-mod-lesson .mod_lesson-pagelist {
+    border: 1px solid #dee2e6;
+    border-radius: .5rem;
+    overflow: hidden;
+}
+
+.path-mod-lesson .mod_lesson-pagelist-head,
+.path-mod-lesson .mod_lesson-pagerow {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 3fr) minmax(0, 2fr);
+    padding: .75rem 1rem;
+}
+
+.path-mod-lesson .mod_lesson-pagelist-head {
+    background: #f1f3f5;
+    font-weight: bold;
+}
+
+.path-mod-lesson .mod_lesson-pagerow {
+    align-items: center;
+    border-top: 1px solid #dee2e6;
+}
+
+.path-mod-lesson .mod_lesson-pagerow:nth-child(odd) {
+    background: #fafafa;
+}
+
+.path-mod-lesson .mod_lesson-pagerow.is-branching {
+    box-shadow: inset 4px 0 0 var(--mod-lesson-branch);
+}
+
+.path-mod-lesson .mod_lesson-pagerow[data-problem="1"] {
+    box-shadow: inset 4px 0 0 var(--mod-lesson-problem);
+}
+
+.path-mod-lesson .mod_lesson-pagerow-title {
+    align-items: flex-start;
+    display: flex;
+    gap: .75rem;
+}
+
+.path-mod-lesson .mod_lesson-pagenumber {
+    align-items: center;
+    background: #fdeee6;
+    border-radius: 50%;
+    color: #c2410c;
+    display: inline-flex;
+    flex-shrink: 0;
+    font-weight: bold;
+    height: 2rem;
+    justify-content: center;
+    width: 2rem;
+}
+
+.path-mod-lesson .mod_lesson-type {
+    background: #e8f0fb;
+    color: #1d4f91;
+    font-size: .85rem;
+    white-space: normal;
+}
+
+.path-mod-lesson .mod_lesson-type.is-question {
+    background: #fdecea;
+    color: #b42318;
+}
+
+.path-mod-lesson .mod_lesson-type-cluster,
+.path-mod-lesson .mod_lesson-type-endofcluster,
+.path-mod-lesson .mod_lesson-type-endofbranch {
+    background: #eceff3;
+    color: #4a5561;
+}
+
+.path-mod-lesson .mod_lesson-pagerow-jumps,
+.path-mod-lesson .mod_lesson-pathcard-jumps {
+    display: grid;
+    gap: .35rem;
+}
+
+.path-mod-lesson .mod_lesson-jump {
+    align-items: center;
+    background: #f1f3f5;
+    border-radius: .5rem;
+    display: flex;
+    gap: .4rem;
+    min-width: 0;
+    padding: .2rem .5rem;
+}
+
+.path-mod-lesson .mod_lesson-jump-label {
+    flex: 0 1 auto;
+    font-weight: bold;
+    max-width: 50%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.path-mod-lesson .mod_lesson-jump-symbol {
+    font-size: 1.1rem;
+    text-align: center;
+    width: 1.25rem;
+}
+
+.path-mod-lesson .mod_lesson-jump-select {
+    background-color: transparent;
+    border: 0;
+    color: #0f6cbf;
+    flex: 1 1 0;
+    min-width: 0;
+    text-decoration: underline dotted;
+    width: 0;
+}
+
+.path-mod-lesson .mod_lesson-jump[data-direction="back"],
+.path-mod-lesson .mod_lesson-jump[data-direction="repeat"] {
+    background: #fff1de;
+}
+
+.path-mod-lesson .mod_lesson-jump[data-direction="end"] {
+    background: #e7f4ea;
+}
+
+.path-mod-lesson .mod_lesson-jump[data-direction="broken"] {
+    background: #fdecea;
+}
+
+.path-mod-lesson .mod_lesson-pagerow > * {
+    min-width: 0;
+}
+
+.path-mod-lesson .mod_lesson-addpage select {
+    border-style: dashed;
+    max-width: 100%;
+    width: 100%;
+}
+
+.path-mod-lesson .mod_lesson-path {
+    display: grid;
+    gap: 2rem;
+    margin: 0 auto;
+    max-width: 48rem;
+}
+
+.path-mod-lesson .mod_lesson-pathcard {
+    border-top: 6px solid #687a8b;
+    position: relative;
+}
+
+.path-mod-lesson .mod_lesson-pathcard:not(:first-child)::before,
+.path-mod-lesson .mod_lesson-pathend::before {
+    color: #8996a3;
+    content: "↓";
+    font-size: 1.5rem;
+    left: 50%;
+    position: absolute;
+    top: -2.1rem;
+    transform: translateX(-50%);
+}
+
+.path-mod-lesson .mod_lesson-pathcard.is-branching {
+    border-top-color: var(--mod-lesson-branch);
+}
+
+.path-mod-lesson .mod_lesson-pathcard[data-problem="1"] {
+    border-color: var(--mod-lesson-problem);
+    border-top-color: var(--mod-lesson-problem);
+}
+
+.path-mod-lesson .mod_lesson-pathend {
+    background: #e7f4ea;
+    border-radius: .5rem;
+    color: #2f6b3f;
+    font-weight: bold;
+    padding: .75rem;
+    position: relative;
+    text-align: center;
+}
+
+.path-mod-lesson .mod_lesson-stepper {
+    align-items: center;
+    background: #fff;
+    border-top: 1px solid #dee2e6;
+    bottom: 0;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, .06);
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin: 2rem -1rem 0;
+    padding: .75rem 1rem;
+    position: sticky;
+    z-index: 3;
+}
+
+.path-mod-lesson .mod_lesson-stepper-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 0;
+}
+
+.path-mod-lesson .mod_lesson-step {
+    align-items: center;
+    color: #495057;
+    display: flex;
+    gap: .5rem;
+    text-decoration: none;
+}
+
+.path-mod-lesson .mod_lesson-step-number {
+    align-items: center;
+    border: 2px solid #ced4da;
+    border-radius: 50%;
+    display: inline-flex;
+    height: 2.25rem;
+    justify-content: center;
+    width: 2.25rem;
+}
+
+.path-mod-lesson .mod_lesson-step.is-active {
+    color: #c2410c;
+    font-weight: bold;
+}
+
+.path-mod-lesson .mod_lesson-step.is-active .mod_lesson-step-number {
+    background: #c2410c;
+    border-color: #c2410c;
+    color: #fff;
+}
+
+.path-mod-lesson .firstpageoptions p {
+    display: inline-block;
+    margin: .25rem;
+}
+
+.path-mod-lesson .firstpageoptions p a {
+    border: 1px solid #dee2e6;
+    border-radius: .5rem;
+    display: inline-block;
+    min-width: 12rem;
+    padding: 1rem;
+    text-align: center;
+}
+
+@media (max-width: 991.98px) {
+    .path-mod-lesson .mod_lesson-pagelist-head {
+        display: none;
+    }
+
+    .path-mod-lesson .mod_lesson-pagerow {
+        grid-template-columns: 1fr;
+    }
+
+    .path-mod-lesson .mod_lesson-step-label {
+        display: none;
+    }
+}

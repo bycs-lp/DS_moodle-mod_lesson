@@ -1,0 +1,79 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_lesson/edit_path_view
+
+    Visual learning path of the lesson editor: one card per page in lesson order with its jumps, the pages it is
+    reached from and highlighted problems. Branching pages are shown in orange.
+
+    Classes required for JS:
+    * none
+
+    Context variables required for this template:
+    * see mod/lesson/classes/output/edit_page_list.php
+
+    Example context (json):
+    {
+        "cmid": 3, "canedit": true, "pagecount": 1, "allok": true, "problemcount": 0,
+        "pages": [{
+            "id": 7, "index": 1, "title": "The hedgehog", "typename": "Content", "typeclass": "branchtable",
+            "isquestion": false, "branching": false, "unreachable": false, "deadend": false, "brokenjump": false,
+            "isproblem": false, "incoming": "", "hasincoming": false, "editurl": "https://moodle.org",
+            "jumps": [{"answerid": 5, "label": "Next", "direction": "end", "symbol": "⏹", "target": "End of lesson",
+                "editable": false, "options": []}],
+            "actions": [], "addpage": ""
+        }]
+    }
+}}
+<div class="mod_lesson-editor mod_lesson-editor-visual" data-region="mod_lesson/editor" data-cmid="{{cmid}}">
+    {{> mod_lesson/edit_page_status }}
+    <p class="small text-muted mod_lesson-legend">{{#str}}jumplegend, mod_lesson{{/str}}</p>
+    <ol class="mod_lesson-path list-unstyled">
+        {{#pages}}
+            <li class="mod_lesson-pathcard card {{#branching}}is-branching{{/branching}}" data-region="page" data-pageid="{{id}}"
+                data-problem="{{#isproblem}}1{{/isproblem}}{{^isproblem}}0{{/isproblem}}" id="lesson-{{id}}">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                        <span class="mod_lesson-pagenumber">{{index}}</span>
+                        <a href="{{editurl}}" class="fw-bold">{{title}}</a>
+                        <span class="badge mod_lesson-type mod_lesson-type-{{typeclass}} {{#isquestion}}is-question{{/isquestion}}">
+                            {{typename}}
+                        </span>
+                        {{> mod_lesson/edit_page_badges }}
+                        {{#canedit}}
+                            <a class="btn btn-outline-primary btn-sm ms-auto" href="{{editurl}}">✎ {{#str}}edit{{/str}}</a>
+                        {{/canedit}}
+                    </div>
+                    <div class="small text-muted mb-2" data-region="incoming" {{^hasincoming}}hidden{{/hasincoming}}>
+                        {{#str}}reachedfrom, mod_lesson{{/str}} <span data-region="incominglist">{{incoming}}</span>
+                    </div>
+                    <div class="mod_lesson-pathcard-jumps">
+                        {{#jumps}}
+                            {{> mod_lesson/edit_page_jump }}
+                        {{/jumps}}
+                    </div>
+                </div>
+            </li>
+        {{/pages}}
+        <li class="mod_lesson-pathend" aria-hidden="false">⏹ {{#str}}endoflesson, mod_lesson{{/str}}</li>
+    </ol>
+</div>
+{{#js}}
+require(['mod_lesson/editor'], function(editor) {
+    editor.init('[data-region="mod_lesson/editor"][data-cmid="{{cmid}}"]');
+});
+{{/js}}

@@ -210,40 +210,48 @@ class mod_lesson_renderer extends plugin_renderer_base {
      * @return string
      */
     public function display_edit_collapsed(lesson $lesson, $pageid) {
-        global $DB, $CFG;
+        $canedit = has_capability('mod/lesson:edit', $lesson->context);
+        $list = new \mod_lesson\output\edit_page_list($lesson, (int) $this->page->cm->id, $canedit);
+        return $this->render_from_template('mod_lesson/edit_page_list', $list->export_for_template($this));
+    }
 
-        $manager = lesson_page_type_manager::get($lesson);
-        $qtypes = $manager->get_page_type_strings();
-        $npages = count($lesson->load_all_pages());
+    /**
+     * Returns HTML to display the visual learning path of the lesson.
+     *
+     * @param lesson $lesson The lesson.
+     * @return string HTML of the learning path.
+     */
+    public function display_edit_visual(lesson $lesson): string {
+        $canedit = has_capability('mod/lesson:edit', $lesson->context);
+        $list = new \mod_lesson\output\edit_page_list($lesson, (int) $this->page->cm->id, $canedit);
+        return $this->render_from_template('mod_lesson/edit_path_view', $list->export_for_template($this));
+    }
 
-        $table = new html_table();
-        $table->head = array(get_string('pagetitle', 'lesson'), get_string('qtype', 'lesson'), get_string('jumps', 'lesson'), get_string('actions', 'lesson'));
-        $table->align = array('left', 'left', 'left', 'center');
-        $table->data = array();
-
-        $canedit = has_capability('mod/lesson:edit', context_module::instance($this->page->cm->id));
-
-        while ($pageid != 0) {
-            $page = $lesson->load_page($pageid);
-            $data = array();
-            $url = new moodle_url('/mod/lesson/edit.php', array(
-                'id'     => $this->page->cm->id,
-                'mode'   => 'single',
-                'pageid' => $page->id
-            ));
-            $data[] = html_writer::link($url, format_string($page->title, true), array('id' => 'lesson-' . $page->id));
-            $data[] = $qtypes[$page->qtype];
-            $data[] = implode("<br />\n", $page->jumps);
-            if ($canedit) {
-                $data[] = $this->page_action_links($page, $npages, true);
-            } else {
-                $data[] = '';
-            }
-            $table->data[] = $data;
-            $pageid = $page->nextpageid;
+    /**
+     * Returns HTML of the step navigation of the lesson editor (set up, pages, check, try out).
+     *
+     * @param int $cmid Course module id.
+     * @param int $active Number of the active step (1-4).
+     * @return string HTML of the step navigation.
+     */
+    public function edit_stepper(int $cmid, int $active): string {
+        $urls = [
+            1 => new moodle_url('/course/modedit.php', ['update' => $cmid, 'return' => 1]),
+            2 => new moodle_url('/mod/lesson/edit.php', ['id' => $cmid, 'mode' => 'collapsed']),
+            3 => new moodle_url('/mod/lesson/edit.php', ['id' => $cmid, 'mode' => 'visual']),
+            4 => new moodle_url('/mod/lesson/view.php', ['id' => $cmid]),
+        ];
+        $steps = [];
+        foreach ($urls as $number => $url) {
+            $steps[] = [
+                'number' => $number,
+                'label' => get_string('step' . $number, 'mod_lesson'),
+                'url' => $url->out(false),
+                'active' => $number === $active,
+            ];
         }
-
-        return html_writer::table($table);
+        $next = isset($urls[$active + 1]) ? ['url' => $urls[$active + 1]->out(false)] : null;
+        return $this->render_from_template('mod_lesson/edit_stepper', ['steps' => $steps, 'next' => $next]);
     }
 
     /**

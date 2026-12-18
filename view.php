@@ -266,6 +266,9 @@ if ($pageid != LESSON_EOL) {
     if (!\mod_lesson\local\controller::get_appearance_instance($lesson)) {
         echo $lessonoutput->progress_bar($lesson);
     }
+    if ($canmanage) {
+        echo $lessonoutput->edit_stepper($cm->id, 4);
+    }
     echo $lessonoutput->footer();
 
 } else {

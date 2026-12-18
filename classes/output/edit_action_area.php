@@ -41,16 +41,20 @@ class edit_action_area implements templatable, renderable {
     protected $cmid;
     /** @var moodle_url The current url for the page. */
     protected $currenturl;
+    /** @var int Id of the last page, new pages from the "add page" button are added after it. */
+    protected $lastpageid;
 
     /**
      * Constructor for this object.
      *
      * @param int        $cmid       The course module ID.
      * @param moodle_url $currenturl The current url for the page.
+     * @param int $lastpageid Id of the last page of the lesson (0 if there are no pages).
      */
-    public function __construct(int $cmid, moodle_url $currenturl) {
+    public function __construct(int $cmid, moodle_url $currenturl, int $lastpageid = 0) {
         $this->cmid = $cmid;
         $this->currenturl = $currenturl;
+        $this->lastpageid = $lastpageid;
     }
 
     /**
@@ -62,16 +66,26 @@ class edit_action_area implements templatable, renderable {
     public function export_for_template(\renderer_base $output): array {
         global $PAGE;
 
-        $viewurl = new moodle_url('/mod/lesson/edit.php', ['id' => $this->cmid, 'mode' => 'collapsed']);
-        $fullviewurl = new moodle_url('/mod/lesson/edit.php', ['id' => $this->cmid, 'mode' => 'full']);
-        $menu = [
-            $viewurl->out(false) => get_string('collapsed', 'mod_lesson'),
-            $fullviewurl->out(false) => get_string('full', 'mod_lesson')
-        ];
+        $currentmode = $this->currenturl->get_param('mode');
+        $views = [];
+        foreach (['collapsed' => ['viewlist', '☰'], 'visual' => ['viewvisual', '🗺'], 'full' => ['full', '✎']] as $mode => $view) {
+            $views[] = [
+                'link' => (new moodle_url('/mod/lesson/edit.php', ['id' => $this->cmid, 'mode' => $mode]))->out(false),
+                'text' => get_string($view[0], 'mod_lesson'),
+                'icon' => $view[1],
+                'active' => $currentmode === $mode,
+            ];
+        }
 
-        $selectmenu = new \url_select($menu, $this->currenturl->out(false), null, 'mod_lesson_navigation_select');
-        $selectmenu->label = get_string('displaymode', 'mod_lesson');
-        $selectmenu->labelattributes = ['class' => 'visually-hidden'];
+        $context = \core\context\module::instance($this->cmid);
+        $addpage = null;
+        if (has_capability('mod/lesson:edit', $context)) {
+            $addpage = [
+                'text' => get_string('addpage', 'mod_lesson'),
+                'link' => (new moodle_url('/mod/lesson/editpage.php',
+                    ['id' => $this->cmid, 'pageid' => $this->lastpageid, 'qtype' => LESSON_PAGE_BRANCHTABLE]))->out(false),
+            ];
+        }
 
         $headinglevel = $PAGE->activityheader->get_heading_level();
         return [
@@ -79,7 +93,9 @@ class edit_action_area implements templatable, renderable {
                 'text' => get_string('back', 'core'),
                 'link' => (new moodle_url('/mod/lesson/view.php', ['id' => $this->cmid]))->out(false)
             ],
-            'viewselect' => $selectmenu->export_for_template($output),
+            'addpage' => $addpage,
+            'views' => $views,
+            'viewslabel' => get_string('displaymode', 'mod_lesson'),
             'heading' => get_string('editinglesson', 'mod_lesson'),
             'headinglevel' => $headinglevel,
         ];

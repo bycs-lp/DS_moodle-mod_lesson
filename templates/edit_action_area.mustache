@@ -17,7 +17,7 @@
 {{!
     @template mod_lesson/edit_action_area
 
-    Edit navigation for the lesson.
+    Edit navigation for the lesson: back button, add page button and view switch (list, visual, full).
 
     Classes required for JS:
     * none
@@ -27,59 +27,35 @@
 
     Example context (json):
     {
-        "back": {
-            "link": "https://moodle.org",
-            "text": "Back"
-        },
-        "viewselect": {
-            "id": "url_select_test",
-            "action": "https://example.com/post",
-            "formid": "url_select_form",
-            "sesskey": "sesskey",
-            "label": "core/url_select",
-            "helpicon": {
-                "title": "Help with something",
-                "text": "Help with something",
-                "url": "http://example.org/help",
-                "linktext": "",
-                "icon":{
-                    "extraclasses": "",
-                    "attributes": [
-                        {"name": "src", "value": "../../../pix/help.svg"},
-                        {"name": "alt", "value": "Help icon"}
-                    ]
-                }
-            },
-            "showbutton": "Go",
-            "options": [{
-                "name": "Group 1", "isgroup": true, "options":
-                [
-                    {"name": "Item 1", "isgroup": false, "value": "1"},
-                    {"name": "Item 2", "isgroup": false, "value": "2"}
-                ]},
-                {"name": "Group 2", "isgroup": true, "options":
-                [
-                    {"name": "Item 3", "isgroup": false, "value": "3"},
-                    {"name": "Item 4", "isgroup": false, "value": "4"}
-                ]}],
-            "disabled": false,
-            "title": "Some cool title"
-        },
+        "back": {"link": "https://moodle.org", "text": "Back"},
+        "addpage": {"link": "https://moodle.org", "text": "Add a page"},
+        "views": [
+            {"link": "https://moodle.org", "text": "List", "icon": "☰", "active": true},
+            {"link": "https://moodle.org", "text": "Visual", "icon": "🗺", "active": false}
+        ],
+        "viewslabel": "Display mode",
         "headinglevel": 3,
-        "heading": "Some heading"
+        "heading": "Editing lesson"
     }
-
 }}
-<div class="container-fluid tertiary-navigation">
-    <div class="d-flex">
+<div class="container-fluid tertiary-navigation mod_lesson-editor-nav">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        {{#addpage}}
+            <div class="navitem">
+                <a class="btn btn-primary" href="{{link}}">＋ {{text}}</a>
+            </div>
+        {{/addpage}}
         <div class="navitem">
             <a class="btn btn-secondary" href="{{back.link}}">{{back.text}}</a>
         </div>
-        {{#viewselect}}
-            <div class="navitem">
-            {{>core/url_select}}
+        <div class="navitem ms-md-auto">
+            <div class="btn-group mod_lesson-viewswitch" role="group" aria-label="{{viewslabel}}">
+                {{#views}}
+                    <a class="btn {{#active}}btn-primary{{/active}}{{^active}}btn-outline-secondary{{/active}}" href="{{link}}"
+                        {{#active}}aria-current="page"{{/active}}><span aria-hidden="true">{{icon}}</span> {{text}}</a>
+                {{/views}}
             </div>
-        {{/viewselect}}
+        </div>
     </div>
 </div>
 <h{{headinglevel}}>{{heading}}</h{{headinglevel}}>

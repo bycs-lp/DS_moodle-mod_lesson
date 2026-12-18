@@ -39,7 +39,7 @@ require_capability('mod/lesson:manage', $context);
 
 $mode    = optional_param('mode', get_user_preferences('lesson_view', 'collapsed'), PARAM_ALPHA);
 // Ensure a valid mode is set.
-if (!in_array($mode, array('single', 'full', 'collapsed'))) {
+if (!in_array($mode, array('single', 'full', 'collapsed', 'visual'))) {
     $mode = 'collapsed';
 }
 
@@ -47,7 +47,9 @@ $url = new moodle_url('/mod/lesson/edit.php', ['id' => $cm->id, 'mode' => $mode]
 $PAGE->set_url($url);
 $PAGE->force_settings_menu();
 $PAGE->set_secondary_active_tab('modulepage');
-$PAGE->add_body_class('limitedwidth');
+if (!in_array($mode, ['collapsed', 'visual'])) {
+    $PAGE->add_body_class('limitedwidth');
+}
 $PAGE->activityheader->set_description('');
 $PAGE->set_show_navigation_footer(false);
 
@@ -59,7 +61,8 @@ $lessonoutput = $PAGE->get_renderer('mod_lesson');
 $PAGE->navbar->add(get_string('edit'));
 
 echo $lessonoutput->header($lesson, $cm, $mode, false, null, get_string('edit', 'lesson'));
-$actionarea = new \mod_lesson\output\edit_action_area($id, $url);
+$lesson->load_all_pages();
+$actionarea = new \mod_lesson\output\edit_action_area($id, $url, $lesson->has_pages() ? (int) $lesson->lastpageid : 0);
 echo $lessonoutput->render($actionarea);
 
 if (!$lesson->has_pages()) {
@@ -70,6 +73,9 @@ if (!$lesson->has_pages()) {
     switch ($mode) {
         case 'collapsed':
             echo $lessonoutput->display_edit_collapsed($lesson, $lesson->firstpageid);
+            break;
+        case 'visual':
+            echo $lessonoutput->display_edit_visual($lesson);
             break;
         case 'single':
             $pageid =  required_param('pageid', PARAM_INT);
@@ -83,4 +89,5 @@ if (!$lesson->has_pages()) {
     }
 }
 
+echo $lessonoutput->edit_stepper($cm->id, $mode === 'visual' ? 3 : 2);
 echo $lessonoutput->footer();

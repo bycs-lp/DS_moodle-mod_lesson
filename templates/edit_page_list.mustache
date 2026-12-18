@@ -1,0 +1,102 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_lesson/edit_page_list
+
+    List view of the lesson editor: one row per page with type, jumps (editable in place) and actions.
+
+    Classes required for JS:
+    * none
+
+    Context variables required for this template:
+    * see mod/lesson/classes/output/edit_page_list.php
+
+    Example context (json):
+    {
+        "cmid": 3, "canedit": true, "pagecount": 1, "allok": true, "problemcount": 0,
+        "pages": [{
+            "id": 7, "index": 1, "title": "The hedgehog", "typename": "Content", "typeclass": "branchtable",
+            "isquestion": false, "branching": false, "unreachable": false, "deadend": false, "brokenjump": false,
+            "isproblem": false, "incoming": "", "hasincoming": false, "editurl": "https://moodle.org",
+            "jumps": [{"answerid": 5, "label": "Next", "direction": "end", "symbol": "⏹", "target": "End of lesson",
+                "editable": false, "options": []}],
+            "actions": [{"url": "https://moodle.org", "label": "Delete", "danger": true}],
+            "addpage": ""
+        }]
+    }
+}}
+<div class="mod_lesson-editor mod_lesson-editor-list" data-region="mod_lesson/editor" data-cmid="{{cmid}}">
+    {{> mod_lesson/edit_page_status }}
+    <div class="mod_lesson-pagelist" role="table" aria-label="{{#str}}editinglesson, mod_lesson{{/str}}">
+        <div class="mod_lesson-pagelist-head" role="row">
+            <span role="columnheader">{{#str}}pagetitle, mod_lesson{{/str}}</span>
+            <span role="columnheader">{{#str}}qtype, mod_lesson{{/str}}</span>
+            <span role="columnheader">{{#str}}jumps, mod_lesson{{/str}}</span>
+            <span role="columnheader">{{#str}}actions, mod_lesson{{/str}}</span>
+        </div>
+        {{#pages}}
+            <div class="mod_lesson-pagerow {{#branching}}is-branching{{/branching}}" role="row" data-region="page"
+                data-pageid="{{id}}" data-problem="{{#isproblem}}1{{/isproblem}}{{^isproblem}}0{{/isproblem}}" id="lesson-{{id}}">
+                <div class="mod_lesson-pagerow-title" role="cell">
+                    <span class="mod_lesson-pagenumber">{{index}}</span>
+                    <div>
+                        <a href="{{editurl}}" class="fw-bold">{{title}}</a>
+                        <div>{{> mod_lesson/edit_page_badges }}</div>
+                        <div class="small text-muted" data-region="incoming" {{^hasincoming}}hidden{{/hasincoming}}>
+                            {{#str}}reachedfrom, mod_lesson{{/str}} <span data-region="incominglist">{{incoming}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div role="cell">
+                    <span class="badge mod_lesson-type mod_lesson-type-{{typeclass}} {{#isquestion}}is-question{{/isquestion}}">
+                        {{#isquestion}}<span aria-hidden="true">? </span>{{/isquestion}}{{typename}}
+                    </span>
+                </div>
+                <div class="mod_lesson-pagerow-jumps" role="cell">
+                    {{#jumps}}
+                        {{> mod_lesson/edit_page_jump }}
+                    {{/jumps}}
+                </div>
+                <div class="mod_lesson-pagerow-actions" role="cell">
+                    {{#canedit}}
+                        <div class="d-flex gap-2 align-items-start">
+                            <a class="btn btn-outline-primary btn-sm" href="{{editurl}}">✎ {{#str}}edit{{/str}}</a>
+                            <div class="dropdown">
+                                <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false" title="{{#str}}morepageactions, mod_lesson{{/str}}">
+                                    <span aria-hidden="true">⋯</span>
+                                    <span class="visually-hidden">{{#str}}morepageactions, mod_lesson{{/str}}</span>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    {{#actions}}
+                                        <a class="dropdown-item {{#danger}}text-danger{{/danger}}" href="{{url}}">{{label}}</a>
+                                    {{/actions}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-2">{{{addpage}}}</div>
+                    {{/canedit}}
+                </div>
+            </div>
+        {{/pages}}
+    </div>
+</div>
+{{#js}}
+require(['mod_lesson/editor'], function(editor) {
+    editor.init('[data-region="mod_lesson/editor"][data-cmid="{{cmid}}"]');
+});
+{{/js}}
